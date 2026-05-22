@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>患者档案表 - 北京陪诊服务</title>
+<style>
+  @page { size: A4; margin: 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; color: #1a1a1a; line-height: 1.6; background: #fff; }
+
+  .page { max-width: 700px; margin: 0 auto; padding: 24px 28px; }
+
+  /* Header */
+  .header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 2px solid #185FA5; }
+  .logo { width: 44px; height: 44px; border-radius: 10px; background: #E6F1FB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .logo svg { width: 24px; height: 24px; }
+  .header-text h1 { font-size: 18px; font-weight: 600; color: #185FA5; }
+  .header-text p { font-size: 12px; color: #666; margin-top: 2px; }
+  .doc-id { margin-left: auto; font-size: 12px; color: #999; text-align: right; }
+  .doc-id span { display: block; }
+
+  /* Section */
+  .section { margin-bottom: 18px; }
+  .section-title { font-size: 13px; font-weight: 600; color: #185FA5; margin-bottom: 10px; padding-left: 10px; border-left: 3px solid #185FA5; }
+
+  /* Grid */
+  .row { display: flex; gap: 12px; margin-bottom: 8px; }
+  .row-2 { }
+  .row-3 .field { flex: 1; }
+  .field { flex: 1; }
+  .field label { display: block; font-size: 11px; color: #888; margin-bottom: 3px; }
+  .field input, .field textarea, .field select {
+    width: 100%; font-size: 13px; font-family: inherit; color: #333;
+    border: 1px solid #ddd; border-radius: 6px; padding: 6px 10px;
+    background: #fafafa; outline: none; line-height: 1.5;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: #185FA5; background: #fff;
+  }
+  .field textarea { resize: vertical; min-height: 60px; }
+  .field .hint { font-size: 11px; color: #aaa; margin-top: 2px; }
+  .field-w2 { flex: 2; }
+
+  /* Tags */
+  .tag-group { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 4px 12px; border-radius: 6px; border: 1px solid #ddd; background: #fafafa; cursor: pointer; user-select: none; transition: all 0.2s; }
+  .tag:hover { border-color: #185FA5; }
+  .tag.active { border-color: #185FA5; background: #E6F1FB; color: #185FA5; font-weight: 500; }
+  .tag input { display: none; }
+
+  /* Divider */
+  .divider { height: 1px; background: #eee; margin: 18px 0; }
+
+  /* Footer */
+  .footer { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 14px; border-top: 1px solid #eee; font-size: 12px; color: #999; }
+  .footer-item { display: flex; align-items: center; gap: 6px; }
+  .footer-item input { width: 120px; border: none; border-bottom: 1px solid #ddd; padding: 2px 4px; font-size: 12px; outline: none; }
+
+  /* Notice */
+  .notice { font-size: 11px; color: #999; line-height: 1.7; padding: 10px 14px; background: #f9f9f9; border-radius: 8px; margin-top: 14px; border: 1px solid #f0f0f0; }
+
+  /* Print */
+  @media print {
+    body { background: #fff; }
+    .page { padding: 0; max-width: 100%; }
+    .field input, .field textarea, .field select { border: 1px solid #ccc; background: #fff; }
+    .tag { border: 1px solid #ccc; }
+    .no-print { display: none !important; }
+  }
+
+  /* Buttons */
+  .btn-bar { display: flex; gap: 10px; justify-content: flex-end; margin-bottom: 20px; }
+  .btn { padding: 8px 20px; border-radius: 8px; border: 1px solid #185FA5; background: #185FA5; color: #fff; font-size: 13px; cursor: pointer; }
+  .btn-outline { background: #fff; color: #185FA5; }
+  .btn:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Buttons -->
+  <div class="btn-bar no-print">
+    <button class="btn btn-outline" onclick="window.print()">打印此表</button>
+    <button class="btn" onclick="resetForm()">清空重填</button>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>患者档案表</h1>
+      <p>北京陪诊服务 · 患者信息登记</p>
+    </div>
+    <div class="doc-id">
+      <span>档案编号：</span>
+      <input type="text" placeholder="P-2026-0001" style="width:120px; border:none; border-bottom:1px solid #ddd; font-size:12px; outline:none; text-align:right;">
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section">
+    <div class="section-title">一、基本信息</div>
+    <div class="row row-2">
+      <div class="field"><label>姓名 *</label><input type="text"></div>
+      <div class="field" style="max-width:100px"><label>性别 *</label>
+        <select><option value="">请选择</option><option>男</option><option>女</option></select>
+      </div>
+    </div>
+    <div class="row row-3">
+      <div class="field"><label>年龄 *</label><input type="text" placeholder="岁"></div>
+      <div class="field"><label>联系电话 *</label><input type="tel"></div>
+      <div class="field"><label>微信号</label><input type="text"></div>
+    </div>
+    <div class="row row-2">
+      <div class="field"><label>身份证号</label><input type="text"></div>
+      <div class="field"><label>医保类型</label>
+        <select><option value="">请选择</option><option>城镇职工</option><option>城乡居民</option><option>新农合</option><option>自费</option><option>其他</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label>家庭住址</label><input type="text" placeholder="省/市/区/详细地址"></div>
+    </div>
+    <div class="row row-2">
+      <div class="field"><label>紧急联系人</label><input type="text"></div>
+      <div class="field"><label>紧急联系电话</label><input type="tel"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 2 -->
+  <div class="section">
+    <div class="section-title">二、诊断信息</div>
+    <div class="row row-2">
+      <div class="field"><label>确诊疾病 *</label><input type="text"></div>
+      <div class="field"><label>确诊时间</label><input type="text" placeholder="如：2025年3月"></div>
+    </div>
+    <div class="row row-2">
+      <div class="field"><label>确诊医院</label><input type="text"></div>
+      <div class="field"><label>疾病分期/分型</label><input type="text" placeholder="如：II期、腺癌"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>当前病情简述（主诉）*</label><textarea rows="3" placeholder="用简短的话描述患者目前的身体状况、主要症状"></textarea></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 3 -->
+  <div class="section">
+    <div class="section-title">三、既往病史</div>
+    <div class="row">
+      <div class="field"><label>既往重大疾病/手术史</label><textarea rows="2" placeholder="如无请填"无""></textarea></div>
+    </div>
+    <div class="row row-2">
+      <div class="field"><label>过敏史</label><input type="text" placeholder="药物/食物过敏，无则填"无""></div>
+      <div class="field"><label>家族病史</label><input type="text" placeholder="直系亲属相关疾病"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 4 -->
+  <div class="section">
+    <div class="section-title">四、当前用药情况</div>
+    <div class="row">
+      <div class="field"><label>目前用药清单（药名 + 剂量 + 频率）</label>
+        <textarea rows="4" placeholder="例如：&#10;1. 奥希替尼 80mg 每日一次&#10;2. 阿片类止痛药 按需"></textarea>
+      </div>
+    </div>
+    <div class="row row-2">
+      <div class="field"><label>当前治疗方案</label>
+        <select><option value="">请选择</option><option>未开始治疗</option><option>化疗</option><option>放疗</option><option>靶向治疗</option><option>免疫治疗</option><option>手术治疗后</option><option>中药/保守治疗</option><option>其他</option></select>
+      </div>
+      <div class="field"><label>治疗周期</label><input type="text" placeholder="如：第3周期 / 预计8月结束"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 5 -->
+  <div class="section">
+    <div class="section-title">五、本次就诊诉求</div>
+    <div class="row">
+      <div class="field"><label>本次来京就诊目的 *</label>
+        <select><option value="">请选择</option><option>初次确诊</option><option>定期复诊</option><option>寻求二次意见</option><option>手术评估/预约</option><option>化疗/放疗方案制定</option><option>入院办理</option><option>取报告/复查</option><option>其他</option></select>
+      </div>
+    </div>
+    <div class="row row-2">
+      <div class="field"><label>目标医院</label><input type="text" placeholder="如：协和医院、肿瘤医院"></div>
+      <div class="field"><label>目标科室/专家</label><input type="text" placeholder="如：胸外科 张主任"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>已携带资料清单</label>
+        <textarea rows="2" placeholder="出院小结、病理报告、CT/MRI/PET-CT报告、血液检查、基因检测报告、用药记录等"></textarea>
+        <div class="hint">请逐项列出已携带的检查报告和病历资料，方便陪诊师提前审核是否齐全</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label>特别需要转述给医生的问题</label>
+        <textarea rows="2" placeholder="患者或家属最想问医生的2~3个问题，陪诊师会帮忙在诊室中提出"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 6 -->
+  <div class="section">
+    <div class="section-title">六、服务需求</div>
+    <div class="row row-2">
+      <div class="field"><label>到达北京时间</label><input type="text" placeholder="日期 + 车次/航班号"></div>
+      <div class="field"><label>到达地点</label>
+        <select><option value="">请选择</option><option>北京南站</option><option>北京西站</option><option>北京站</option><option>北京朝阳站</option><option>首都机场</option><option>大兴机场</option><option>不需要接送</option></select>
+      </div>
+    </div>
+    <div class="row row-2">
+      <div class="field"><label>预约就诊日期</label><input type="text" placeholder="如：5月28日上午"></div>
+      <div class="field"><label>预计在京天数</label><input type="text" placeholder="如：3天"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>住宿需求</label>
+        <select><option value="">请选择</option><option>已自行安排</option><option>需要推荐（医院附近）</option><option>需要推荐（可做饭）</option><option>需要推荐（经济型）</option><option>需要推荐（舒适型）</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>需要的服务（点击选择）</label>
+        <div class="tag-group">
+          <label class="tag"><input type="checkbox" value="陪诊"><span>陪诊</span></label>
+          <label class="tag"><input type="checkbox" value="跑腿取单"><span>跑腿取单</span></label>
+          <label class="tag"><input type="checkbox" value="排队挂号"><span>排队挂号</span></label>
+          <label class="tag"><input type="checkbox" value="资料整理"><span>资料整理</span></label>
+          <label class="tag"><input type="checkbox" value="高端接送"><span>高端接送</span></label>
+          <label class="tag"><input type="checkbox" value="住宿协助"><span>住宿协助</span></label>
+          <label class="tag"><input type="checkbox" value="景点接送"><span>景点接送</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 7 -->
+  <div class="section">
+    <div class="section-title">七、特别注意事项</div>
+    <div class="row row-2">
+      <div class="field"><label>行动能力</label>
+        <select><option value="">请选择</option><option>行动正常</option><option>需要轮椅</option><option>需要搀扶</option><option>基本卧床</option></select>
+      </div>
+      <div class="field"><label>语言/沟通</label>
+        <select><option value="">请选择</option><option>正常沟通</option><option>方言（需注明）</option><option>听力障碍</option><option>其他</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label>饮食/宗教/特殊忌讳</label><input type="text" placeholder="如：回族清真、素食等"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>陪诊师备注（内部使用）</label>
+        <textarea rows="2" placeholder="建档人对患者情况的额外观察和备注"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-item"><span>建档日期：</span><input type="text"></div>
+    <div class="footer-item"><span>建档人：</span><input type="text"></div>
+    <div class="footer-item"><span>审核人：</span><input type="text"></div>
+  </div>
+
+  <div class="notice">
+    <strong>隐私声明：</strong>本档案包含患者个人隐私及医疗信息，仅限陪诊服务团队内部使用，严禁以任何形式外泄或用于商业推广。
+    服务结束后归档保存，保存期限不少于2年。患者有权随时要求查阅、更正或删除本人信息。
+  </div>
+
+</div>
+
+<script>
+// Tag toggle
+document.querySelectorAll('.tag').forEach(tag => {
+  tag.addEventListener('click', () => {
+    const cb = tag.querySelector('input');
+    cb.checked = !cb.checked;
+    tag.classList.toggle('active', cb.checked);
+  });
+});
+
+// Reset form
+function resetForm() {
+  if (!confirm('确定要清空所有填写内容吗？')) return;
+  document.querySelectorAll('input[type="text"], input[type="tel"], textarea').forEach(el => el.value = '');
+  document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+  document.querySelectorAll('.tag').forEach(tag => {
+    tag.querySelector('input').checked = false;
+    tag.classList.remove('active');
+  });
+}
+</script>
+
+</body>
+</html>
